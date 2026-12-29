@@ -20,151 +20,336 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+Thai:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
-    <script>document.documentElement.classList.add('js')</script>
+    <script>
+        try { document.documentElement.dataset.theme = localStorage.theme || 'light' } catch {}
+    </script>
+    <script defer src="main.js"></script>
 </head>
 <body>
-
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path d="M9 22v-4c-4 1-4-2-6-3m12 7v-3.8c0-1-.2-1.7-.9-2.3 4-.5 7-2 7-7 0-1.5-.5-2.7-1.5-3.7.3-1 .3-2-.1-3.2-1.5 0-3 .9-4 1.5a14 14 0 0 0-7 0C7.5 2.9 6 2 4.5 2c-.4 1.2-.4 2.2-.1 3.2-1 1-1.5 2.2-1.5 3.7 0 5 3 6.5 7 7-.7.6-.9 1.3-.9 2.3"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3"/><path stroke-width="2.4" d="M7 10v7M7 7v.1M11 10v7m0-4a3 3 0 0 1 6 0v4"/></symbol>
+</svg>
 <header class="nav">
     <div class="container nav-inner">
-        <a href="#top" class="nav-name">Jirapath<span class="dot">.</span></a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+        <a href="#top" class="nav-name">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="7" fill="currentColor"/><path transform="rotate(0.0 16 16)" d="M16 1V6" stroke="currentColor" stroke-width="2.5"/><path transform="rotate(22.5 16 16)" d="M16 1V6" stroke="currentColor" stroke-width="2.5"/><path transform="rotate(45.0 16 16)" d="M16 1V6" stroke="currentColor" stroke-width="2.5"/><path transform="rotate(67.5 16 16)" d="M16 1V6" stroke="currentColor" stroke-width="2.5"/><path transform="rotate(90.0 16 16)" d="M16 1V6" stroke="currentColor" stroke-width="2.5"/><path transform="rotate(112.5 16 16)" d="M16 1V6" stroke="currentColor" stroke-width="2.5"/><path transform="rotate(135.0 16 16)" d="M16 1V6" stroke="currentColor" stroke-width="2.5"/><path transform="rotate(157.5 16 16)" d="M16 1V6" stroke="currentColor" stroke-width="2.5"/><path transform="rotate(180.0 16 16)" d="M16 1V6" stroke="currentColor" stroke-width="2.5"/><path transform="rotate(202.5 16 16)" d="M16 1V6" stroke="currentColor" stroke-width="2.5"/><path transform="rotate(225.0 16 16)" d="M16 1V6" stroke="currentColor" stroke-width="2.5"/><path transform="rotate(247.5 16 16)" d="M16 1V6" stroke="currentColor" stroke-width="2.5"/><path transform="rotate(270.0 16 16)" d="M16 1V6" stroke="currentColor" stroke-width="2.5"/><path transform="rotate(292.5 16 16)" d="M16 1V6" stroke="currentColor" stroke-width="2.5"/><path transform="rotate(315.0 16 16)" d="M16 1V6" stroke="currentColor" stroke-width="2.5"/><path transform="rotate(337.5 16 16)" d="M16 1V6" stroke="currentColor" stroke-width="2.5"/></svg>Jirapath.
+        </a>
         <nav id="nav-links" class="nav-links" aria-label="Sections">
-            <a href="#impact">Impact</a>
             <a href="#work">Work</a>
+            <a href="#ai">AI skills</a>
+            <a href="#open-source">Open source</a>
             <a href="#experience">Experience</a>
             <a href="#expertise">Expertise</a>
             <a href="#contact">Contact</a>
         </nav>
+        <div class="tools">
+            <button id="search" aria-label="Search portfolio"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><kbd>Ctrl K</kbd></button>
+            <button id="theme" aria-label="Dark mode"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg></button>
+            <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+        </div>
     </div>
 </header>
-
 <main id="top">
-
-<!-- Hero -->
 <section class="hero">
     <div class="container">
-        <p class="label">Backend Software Engineer · Banking platforms</p>
-        <h1>Building reliable backend systems for banking and enterprise platforms.</h1>
-        <p class="lead">I'm Jirapath (Sun) Charoenpanyapratch. I have 4+ years of experience building Java Spring Boot microservices, REST APIs, batch processing and CI/CD pipelines. I currently deliver Mobile Banking features at TMBThanachart Bank.</p>
-        <div class="actions">
-            <a href="#work" class="btn btn-primary">View work</a>
-            <a href="cv.pdf" class="btn btn-secondary" download="jirapath-charoenpanyapratch-cv.pdf">Download CV</a>
+        <div>
+            <a class="status" href="#contact">Open to opportunities</a>
+            <h1>Hi, I’m <span>Sun.</span><br>Backend Engineer.</h1>
+            <p class="lead">I’m Jirapath Charoenpanyapratch, a backend engineer with 4+ years of experience. I build mobile banking services with Java and Spring Boot, and <a href="#ai">AI tools for engineering teams</a>.</p>
+            <div class="actions">
+                <a href="#work" class="btn btn-primary">View work <svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+                <a href="cv.pdf" class="btn btn-secondary" download="jirapath-charoenpanyapratch-cv.pdf"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>Download CV</a>
+            </div>
+            <div class="meta"><a href="https://github.com/sunJirapath"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a> <a href="https://www.linkedin.com/in/jirapath-cha"><svg aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a> <a href="mailto:sun.jrp@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg>Email</a> <a href="cv.pdf">View CV ↗</a></div>
         </div>
-        <p class="meta">Nonthaburi, Thailand · <a href="https://github.com/sunJirapath">GitHub ↗</a> · <a href="https://www.linkedin.com/in/jirapath-cha">LinkedIn ↗</a></p>
+        <figure aria-label="Illustrative backend request flow">
+            <svg class="stack" viewBox="0 0 520 390" role="img" aria-label="API gateway above services and storage">
+                <defs>
+                    <linearGradient id="ivory" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e9e7df"/></linearGradient>
+                    <linearGradient id="gold" x2=".6" y2="1"><stop stop-color="#fff6d7"/><stop offset="1" stop-color="#eac270"/></linearGradient>
+                    <linearGradient id="ink" x2="1" y2="1"><stop stop-color="#555550"/><stop offset="1" stop-color="#1d1e1d"/></linearGradient>
+                    <path id="plate" d="M-123 -5 -12 -61Q0 -67 12 -61L123 -5Q133 0 123 5L12 61Q0 67 -12 61L-123 5Q-133 0 -123 -5Z"/>
+                </defs>
+                <g transform="translate(251 302)" stroke-linejoin="round">
+                    <use href="#plate" transform="translate(0 27)" opacity=".1" style="filter:blur(7px)"/>
+                    <g transform="translate(0 0)" stroke="#86837a">
+                        <path fill="#eeeae2" d="M-128 0v17q0 3 5 5L-12 78Q0 84 12 78L123 22q5-2 5-5V0Z"/>
+                        <path fill="#cbc8be" stroke="none" d="M0 80V0H127v17q0 3-5 5L12 77Q6 80 0 80"/>
+                        <use href="#plate" fill="url(#ivory)"/>
+                        <use href="#plate" transform="scale(.92)" fill="none" opacity=".48"/>
+                        <path d="M-105 23l35 18m4 2 8 4" stroke-width="3" stroke-linecap="round"/>
+                        <g fill="#fff"><circle cx="97" cy="26" r="2.5"/><circle cx="105" cy="22" r="2.5"/><circle cx="113" cy="18" r="2.5"/></g>
+                        <path class="wire" d="M-98 -69.0v84"/>
+                        <path class="wire" d="M-62 -51.0v84"/>
+                        <path class="wire" d="M0 -20.0v84"/>
+                        <path class="wire" d="M62 -51.0v84"/>
+                        <path class="wire" d="M98 -69.0v84"/>
+                    </g>
+                    <g transform="translate(0 -100)" stroke="#111">
+                        <path fill="#343433" d="M-128 0v17q0 3 5 5L-12 78Q0 84 12 78L123 22q5-2 5-5V0Z"/>
+                        <path fill="#181818" stroke="none" d="M0 80V0H127v17q0 3-5 5L12 77Q6 80 0 80"/>
+                        <use href="#plate" fill="url(#ink)"/>
+                        <use href="#plate" transform="scale(.92)" fill="none" opacity=".48"/>
+                        <path d="M-105 23l35 18m4 2 8 4" stroke-width="3" stroke-linecap="round"/>
+                        <g fill="#ffd575"><circle cx="97" cy="26" r="2.5"/><circle cx="105" cy="22" r="2.5"/><circle cx="113" cy="18" r="2.5"/></g>
+                        <path class="wire" d="M-98 -69.0v84"/>
+                        <path class="wire" d="M-62 -51.0v84"/>
+                        <path class="wire" d="M0 -20.0v84"/>
+                        <path class="wire" d="M62 -51.0v84"/>
+                        <path class="wire" d="M98 -69.0v84"/>
+                    </g>
+                    <g transform="translate(0 -200)" stroke="#a0762c">
+                        <path fill="#efc36a" d="M-128 0v17q0 3 5 5L-12 78Q0 84 12 78L123 22q5-2 5-5V0Z"/>
+                        <path fill="#cca04a" stroke="none" d="M0 80V0H127v17q0 3-5 5L12 77Q6 80 0 80"/>
+                        <use href="#plate" fill="url(#gold)"/>
+                        <use href="#plate" transform="scale(.92)" fill="none" opacity=".48"/>
+                        <path d="M-105 23l35 18m4 2 8 4" stroke-width="3" stroke-linecap="round"/>
+                        <g fill="#fff"><circle cx="97" cy="26" r="2.5"/><circle cx="105" cy="22" r="2.5"/><circle cx="113" cy="18" r="2.5"/></g>
+                        <path fill="#29251e" stroke="none" fill-rule="evenodd" d="M0-32 51-6 0 20-51-6ZM0-21-29-6 0 9 29-6ZM-51 7-41 2 0 23 41 2 51 7 0 34Z"/>
+                    </g>
+                </g>
+                <path class="guide" d="M345 81h28l25-25h95M161 181h-39l-24-24H14M345 314h31l22 22h94"/>
+                <g fill="#c08b25"><circle cx="345" cy="81" r="4"/><circle cx="161" cy="181" r="4"/><circle cx="345" cy="314" r="4"/></g>
+            </svg>
+            <button class="node" data-info="Routes incoming requests to the right service.">API gateway</button>
+            <button class="node" data-info="Runs business rules and coordinates work.">Services</button>
+            <button class="node" data-info="Stores records and retrieves cached data.">Storage</button>
+            <figcaption><span aria-live="polite">Fig. 01 &nbsp; / &nbsp; Request flow</span><button id="pause" aria-label="Pause animation">Ⅱ</button></figcaption>
+        </figure>
     </div>
 </section>
-
-<!-- Selected Impact -->
-<section id="impact" class="section">
-    <div class="container">
-        <p class="label"><span class="dot">●</span> Selected impact</p>
-        <h2>What changed because of my work</h2>
-        <div class="metrics">
-            <div class="metric">
-                <p class="metric-num">70%</p>
-                <p class="metric-label">Faster API responses on large-payload requests</p>
-                <p class="metric-context">I optimized these endpoints on the TMBThanachart Mobile Banking backend.</p>
-            </div>
-            <div class="metric">
-                <p class="metric-num">40</p>
-                <p class="metric-label">Microservices migrated, Spring Boot 3 → 4</p>
-                <p class="metric-context">I led the migration and kept framework and dependency compatibility with minimal production risk.</p>
-            </div>
-            <div class="metric">
-                <p class="metric-num">10+</p>
-                <p class="metric-label">Banking service teams integrated</p>
-                <p class="metric-context">At Krungthai Bank, I designed and integrated APIs with these teams for cross-department data exchange.</p>
-            </div>
-            <div class="metric">
-                <p class="metric-num">1M+</p>
-                <p class="metric-label">Users on the platform I build for</p>
-                <p class="metric-context">I deliver and maintain customer-facing features on this Mobile Banking platform. The figure is the platform's scale, not my own.</p>
-            </div>
-        </div>
+<section id="impact" aria-label="Selected impact">
+    <div class="container metrics">
+        <a class="metric" href="#performance">
+            <p class="metric-num">70%</p>
+            <p class="metric-label">Faster responses on large requests ↗</p>
+        </a>
+        <a class="metric" href="#migration">
+            <p class="metric-num">40</p>
+            <p class="metric-label">Microservices migrated ↗</p>
+        </a>
+        <a class="metric" href="#krungthai">
+            <p class="metric-num">10+</p>
+            <p class="metric-label">Teams I integrated APIs with ↗</p>
+        </a>
+        <a class="metric" href="#ttb">
+            <p class="metric-num">1M+</p>
+            <p class="metric-label">Users on the banking platform ↗</p>
+        </a>
     </div>
 </section>
 
 <!-- Selected Work -->
 <section id="work" class="section">
     <div class="container">
-        <p class="label"><span class="dot">●</span> Selected work</p>
+        <p class="label"><span class="dot">01 /</span> Selected work</p>
         <h2>Case studies</h2>
         <p class="intro">Three pieces of production work from my current role.</p>
 
-        <article class="case">
+        <article class="case" id="graph-rag">
             <header class="case-head">
                 <h3>Graph-RAG knowledge base for AI agents</h3>
                 <p class="case-meta">TMBThanachart Bank · Customer onboarding</p>
             </header>
-            <dl class="case-body">
-                <dt>Problem</dt>
-                <dd>Incident diagnosis, onboarding and impact analysis across 30+ microservices relied on scattered specifications, and AI assistants would answer without evidence.</dd>
-                <dt>My contribution</dt>
-                <dd>I structured 1,000+ Markdown specifications into a Graph-RAG knowledge base. I wrote a Python generator for a two-level service and endpoint dependency graph. I also wrote the agent instruction framework (guardrails, task routing and a confidence model), so AI coding assistants answer only from traceable evidence. On top of that I built reusable skills: flow tracing, impact analysis, comparing logs against the specs, API contract linting, database migration generation and automated merge-request review against the specs.</dd>
-                <dt>Outcome</dt>
-                <dd>Incident diagnosis, onboarding, impact analysis and migration scripting are faster, and agent answers are <strong>grounded in cited specifications</strong> rather than guesses.</dd>
-            </dl>
+            <p>I mapped 1,000+ specifications across 30+ services so agents could cite their sources.</p>
+            <details>
+                <summary>Explore case study</summary>
+                <p class="flow"><span>Markdown specs</span> → <span>Python generator</span> → <span>Dependency graph</span> → <span>AI agents</span></p>
+                <dl class="case-body">
+                    <dt>Problem</dt>
+                    <dd>Incident diagnosis, onboarding and impact analysis across 30+ microservices relied on scattered specifications, and AI assistants would answer without evidence.</dd>
+                    <dt>My contribution</dt>
+                    <dd>I structured 1,000+ Markdown specifications into a Graph-RAG knowledge base. I wrote a Python generator for a two-level service and endpoint dependency graph. I also wrote the agent instruction framework (guardrails, task routing and a confidence model), so AI coding assistants answer only from traceable evidence. On top of that I built reusable skills: flow tracing, impact analysis, comparing logs against the specs, API contract linting, database migration generation and automated merge-request review against the specs.</dd>
+                    <dt>Trade-off</dt>
+                    <dd>Service links show the scope of a change. Endpoint links give agents precise citations, but both depend on keeping specifications current.</dd>
+                    <dt>Result</dt>
+                    <dd>Incident diagnosis, onboarding, impact analysis and migration scripting are faster, and agent answers are <strong>grounded in cited specifications</strong> rather than guesses.</dd>
+                </dl>
+                <button data-copy="#graph-rag">Copy link</button>
+            </details>
             <p class="tags"><span class="tag">Python</span><span class="tag">Graph-RAG</span><span class="tag">Prompt engineering</span><span class="tag">PlantUML</span><span class="tag">LLM agents</span></p>
         </article>
 
-        <article class="case">
+        <article class="case" id="release">
             <header class="case-head">
                 <h3>Release automation for 30+ microservices</h3>
                 <p class="case-meta">TMBThanachart Bank · Backend / DevOps</p>
             </header>
-            <dl class="case-body">
-                <dt>Problem</dt>
-                <dd>Releases and cut-offs across 30+ Spring Boot services involved repetitive manual steps, and slow CI/CD pipelines held up delivery.</dd>
-                <dt>My contribution</dt>
-                <dd>I built a Python toolkit that bulk-updates repositories and merge requests, triggers image builds and Kubernetes deployments in bulk and verifies each one, and generates daily cut-off reports for several squads. I built a pipeline benchmark that times each CI stage (tests, static analysis, container builds), and used it to find speed-ups such as build caching and smaller Docker build contexts. I also built a containerized local environment with mock downstream APIs for end-to-end testing.</dd>
-                <dt>Outcome</dt>
-                <dd>There is less manual release and cut-off work, and build, deploy and code-update steps are <strong>consistent across 30+ services</strong>.</dd>
-            </dl>
+            <p>One workflow for builds, deployments and verification.</p>
+            <details>
+                <summary>Explore case study</summary>
+                <p class="flow"><span>Merge requests</span> → <span>Build images</span> → <span>Deploy</span> → <span>Verify</span></p>
+                <dl class="case-body">
+                    <dt>Problem</dt>
+                    <dd>Releases and cut-offs across 30+ Spring Boot services involved repetitive manual steps, and slow CI/CD pipelines held up delivery.</dd>
+                    <dt>My contribution</dt>
+                    <dd>I built a Python toolkit that bulk-updates repositories and merge requests, triggers image builds and Kubernetes deployments in bulk and verifies each one, and generates daily cut-off reports for several squads. I built a pipeline benchmark that times each CI stage (tests, static analysis, container builds), and used it to find speed-ups such as build caching and smaller Docker build contexts. I also built a containerized local environment with mock downstream APIs for end-to-end testing.</dd>
+                    <dt>Trade-off</dt>
+                    <dd>Bulk releases save manual steps but can hide individual failures. The toolkit verifies each deployment separately.</dd>
+                    <dt>Result</dt>
+                    <dd>There is less manual release and cut-off work, and build, deploy and code-update steps are <strong>consistent across 30+ services</strong>.</dd>
+                </dl>
+                <button data-copy="#release">Copy link</button>
+            </details>
             <p class="tags"><span class="tag">Python</span><span class="tag">CI/CD</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Gradle</span></p>
         </article>
 
-        <article class="case">
+        <article class="case" id="migration">
             <header class="case-head">
                 <h3>Spring Boot 3 → 4 migration</h3>
                 <p class="case-meta">TMBThanachart Bank · Mobile Banking backend</p>
             </header>
-            <dl class="case-body">
-                <dt>Problem</dt>
-                <dd>40 production microservices behind a Mobile Banking platform had to move to a new major framework version. Each one needed compatible framework and dependency versions, without risking production.</dd>
-                <dt>My contribution</dt>
-                <dd>I led the migration across all 40 services and handled framework and dependency compatibility.</dd>
-                <dt>Outcome</dt>
-                <dd>All <strong>40 microservices</strong> run on Spring Boot 4, and the migration kept production risk and downtime to a minimum.</dd>
-            </dl>
+            <p>40 production services upgraded to Spring Boot 4.</p>
+            <details>
+                <summary>Explore case study</summary>
+                <p class="flow"><span>Spring Boot 3</span> → <span>Dependency alignment</span> → <span>Spring Boot 4</span></p>
+                <dl class="case-body">
+                    <dt>Problem</dt>
+                    <dd>40 production microservices behind a Mobile Banking platform had to move to a new major framework version. Each one needed compatible framework and dependency versions, without risking production.</dd>
+                    <dt>My contribution</dt>
+                    <dd>I led the migration across all 40 services and handled framework and dependency compatibility.</dd>
+                    <dt>Trade-off</dt>
+                    <dd>A common framework version simplifies maintenance. Getting there required checking each service’s dependencies for compatibility.</dd>
+                    <dt>Result</dt>
+                    <dd>All <strong>40 microservices</strong> run on Spring Boot 4, and the migration kept production risk and downtime to a minimum.</dd>
+                </dl>
+                <button data-copy="#migration">Copy link</button>
+            </details>
             <p class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Microservices</span></p>
         </article>
+    </div>
+</section>
+
+<section id="ai" class="section">
+    <div class="container">
+        <p class="label"><span class="dot">02 /</span> AI engineering</p>
+        <div class="ai-head">
+            <h2>How I build workflows for AI coding agents</h2>
+            <div class="ai-tools">
+                <span><img src="icons/codex.svg" width="26" height="26" alt="">OpenAI Codex</span>
+                <span><img src="icons/claude.svg" width="26" height="26" alt="">Claude Code</span>
+            </div>
+        </div>
+        <p class="intro">I built a knowledge base linking <strong>1,000+ specifications across 30+ microservices</strong>. Engineers can trace incidents and review API changes with an AI agent that cites the exact specifications behind its findings.</p>
+        <div class="ai-skills">
+            <details name="workflow" open>
+                <summary><span>01 / Context management</span>Trace one request across services</summary>
+                <div class="example">
+                    <div>
+                        <a href="#graph-rag">Graph-RAG ↗</a>
+                        <p>I wrote a Python generator that maps dependencies at service and endpoint level. To keep token use down, I start with one endpoint, follow relevant WikiLinks and carry only source references and unresolved questions into the next session.</p>
+                    </div>
+                    <div class="prompt">
+                        <p class="label">Example prompt</p>
+                        <p><code>Start at [[CreateOrder]]. Follow the link to [[PaymentStatus]]. Which callers read the status field? Cite each source section and flag missing evidence. Skip unrelated services.</code></p>
+                        <button data-copy>Copy prompt</button>
+                    </div>
+                </div>
+            </details>
+            <details name="workflow">
+                <summary><span>02 / Agent harness</span>Give agents rules for handling uncertainty</summary>
+                <div class="example">
+                    <div>
+                        <a href="#graph-rag">Incident investigation ↗</a>
+                        <p>I built the instruction framework that routes tasks to the right skill and sets confidence rules. For incident analysis, the agent compares logs with the expected request flow and cites the specification behind each finding.</p>
+                    </div>
+                    <div class="prompt">
+                        <p class="label">Example prompt</p>
+                        <p><code>Trace this request ID through the supplied logs. Find the first step that differs from the spec. Separate observed facts from hypotheses and name the evidence needed to confirm the cause.</code></p>
+                        <button data-copy>Copy prompt</button>
+                    </div>
+                </div>
+            </details>
+            <details name="workflow">
+                <summary><span>03 / Reusable skills</span>Automate API contract reviews</summary>
+                <div class="example">
+                    <div>
+                        <a href="#graph-rag">Merge request review ↗</a>
+                        <p>I turned recurring reviews into reusable skills. The agent checks a change against the API contract and follows the dependency graph to find callers that may break. I review the findings against the cited sources.</p>
+                    </div>
+                    <div class="prompt">
+                        <p class="label">Example prompt</p>
+                        <p><code>Review changed API fields and their consumers. For each mismatch, show the diff location, contract reference and a test that would catch it. Separate questions from confirmed defects.</code></p>
+                        <button data-copy>Copy prompt</button>
+                    </div>
+                </div>
+            </details>
+            <details name="workflow">
+                <summary><span>04 / Prompt design</span>Define a testable outcome before editing</summary>
+                <div class="example">
+                    <div>
+                        <a href="#promptparse-jvm">Example · promptparse-jvm ↗</a>
+                        <p>I scope each task to a specific behavior, define what must stay compatible and ask for test evidence. For a QR parser, that means checking both malformed inputs and valid payloads.</p>
+                    </div>
+                    <div class="prompt">
+                        <p class="label">Example prompt</p>
+                        <p><code>Reproduce a malformed QR payload with a failing test. Inspect the parser and its callers. Preserve valid payloads and the public API. Make the smallest fix, run the tests and report any untested cases.</code></p>
+                        <button data-copy>Copy prompt</button>
+                    </div>
+                </div>
+            </details>
+        </div>
+        <div class="ai-links">
+            <a href="#graph-rag">Read the Graph-RAG case study →</a>
+            <a href="#certifications">Claude Academy badges ↘</a>
+        </div>
     </div>
 </section>
 
 <!-- Open source -->
 <section id="open-source" class="section">
     <div class="container">
-        <p class="label"><span class="dot">●</span> Open source</p>
+        <p class="label"><span class="dot">03 /</span> Open source</p>
         <h2>Libraries and open data</h2>
         <p class="intro">Public projects I build and maintain.</p>
         <ul class="oss">
-            <li>
+            <li id="promptparse-jvm">
                 <h3><a href="https://github.com/sunJirapath/promptparse-jvm">promptparse-jvm ↗</a></h3>
-                <p class="case-meta">Maven Central · Apache-2.0</p>
+                <p class="case-meta"><a href="https://central.sonatype.com/artifact/io.github.sunjirapath.promptparse/promptparse">Maven Central ↗</a> · v0.1.3 · Apache-2.0</p>
                 <p>A zero-dependency library for generating, parsing and validating Thai PromptPay and EMVCo QR payloads, including TrueMoney, BOT barcodes and slip pre-checks. Java-friendly, immutable and thread-safe.</p>
                 <p class="tags"><span class="tag">Kotlin</span><span class="tag">Java</span><span class="tag">EMVCo QR</span><span class="tag">Gradle</span></p>
+                <a href="https://github.com/sunJirapath/promptparse-jvm#readme">Documentation ↗</a>
+                <details>
+                    <summary>Install &amp; usage</summary>
+                    <pre><code>implementation("io.github.sunjirapath.promptparse:promptparse:0.1.3")</code></pre>
+                    <button data-copy>Copy Gradle</button>
+                    <label class="language">Example <select><option>Java</option><option>Kotlin</option></select></label>
+                    <pre><code>String payload = PromptPay.anyId(
+    AnyIdType.MSISDN, phone,
+    new BigDecimal("250.00")
+);</code><code hidden>val payload = PromptPay.anyId(
+    AnyIdType.MSISDN, phone,
+    BigDecimal("250.00")
+)</code></pre>
+                    <button data-copy>Copy code</button>
+                </details>
             </li>
-            <li>
+            <li id="slipverify-jvm">
                 <h3><a href="https://github.com/sunJirapath/slipverify-jvm">slipverify-jvm ↗</a></h3>
-                <p class="case-meta">Maven Central · Apache-2.0</p>
+                <p class="case-meta"><a href="https://central.sonatype.com/artifact/io.github.sunjirapath.slipverify/slipverify-core">Maven Central ↗</a> · v0.2.0 · Apache-2.0</p>
                 <p>Verifies Thai bank-transfer slips: finds the QR in a slip image, parses it with promptparse-jvm, confirms it with EasySlip or SlipOK, checks amount, receiver, age and duplicates, and returns one typed result with reason codes. Includes a Spring Boot 4 starter.</p>
                 <p class="tags"><span class="tag">Kotlin</span><span class="tag">Spring Boot</span><span class="tag">Redis</span><span class="tag">ZXing</span></p>
+                <a href="https://github.com/sunJirapath/slipverify-jvm#readme">Documentation ↗</a> · <a href="https://github.com/sunJirapath/slipverify-jvm#quick-start-spring-boot">Spring Boot ↗</a>
+                <p class="flow"><span>QR</span> → <span>Provider</span> → <span>Rules</span> → <span>Duplicate check</span></p>
+                <details>
+                    <summary>Install &amp; usage</summary>
+                    <pre><code>implementation("io.github.sunjirapath.slipverify:slipverify-core:0.2.0")</code></pre>
+                    <button data-copy>Copy Gradle</button>
+                    <label class="language">Example <select><option>Java</option><option>Kotlin</option></select></label>
+                    <pre><code>SlipVerificationResult result =
+    verifier.verify(request);</code><code hidden>val result = verifier.verify(request)</code></pre>
+                    <button data-copy>Copy code</button>
+                </details>
             </li>
-            <li>
+            <li id="thai-auto-data">
                 <h3><a href="https://github.com/sunJirapath/thai-auto-data">thai-auto-data ↗</a></h3>
                 <p class="case-meta">Open data · CC BY 4.0 · <a href="https://sunjirapath.github.io/thai-auto-data/">Live dashboard ↗</a></p>
                 <p>Monthly new-car registrations in Thailand since January 2021, by brand, model, province and fuel type, from the Department of Land Transport, plus official prices. Published as CSV with a bilingual interactive dashboard.</p>
                 <p class="tags"><span class="tag">JavaScript</span><span class="tag">CSV</span><span class="tag">GitHub Pages</span></p>
+                <a href="https://github.com/sunJirapath/thai-auto-data/tree/main/summaries">CSV datasets ↗</a> · <a href="https://github.com/sunJirapath/thai-auto-data/blob/main/DATA_SOURCES.md">Sources ↗</a>
+                <a href="https://sunjirapath.github.io/thai-auto-data/"><img src="dashboard.jpg" alt="Preview of the Thai auto registrations dashboard" loading="lazy" width="720" height="405"></a>
             </li>
         </ul>
         <p class="oss-more"><a href="https://github.com/sunJirapath">More on GitHub ↗</a></p>
@@ -174,55 +359,59 @@
 <!-- Experience -->
 <section id="experience" class="section">
     <div class="container">
-        <p class="label"><span class="dot">●</span> Experience</p>
+        <p class="label"><span class="dot">04 /</span> Experience</p>
         <h2>Where I've worked</h2>
         <ol class="timeline">
-            <li class="job">
+            <li class="job" id="ttb">
                 <p class="job-date">Nov 2024 – Present</p>
                 <div>
                     <h3>Senior Associate Software Engineer</h3>
-                    <p class="job-org">TMBThanachart Bank PCL</p>
+                    <p class="job-org">TMBThanachart Bank PCL · Java / Spring Boot / Kubernetes</p>
+                    <details><summary>Contributions</summary>
                     <ul>
                         <li>Deliver and maintain customer-facing Mobile Banking features on Java Spring Boot microservices for a platform serving 1M+ users.</li>
-                        <li>Cut API response time by 70% on large-payload requests and streamlined the CI/CD pipelines.</li>
+                        <li id="performance">Cut API response time by 70% on large-payload requests and streamlined the CI/CD pipelines.</li>
                         <li>Led the Spring Boot 3 → 4 migration across 40 microservices with minimal production risk and downtime.</li>
                         <li>Built a Graph-RAG knowledge base and agent instruction framework so AI coding assistants answer from traceable specifications. It is used for incident diagnosis, onboarding and impact analysis.</li>
                         <li>Built Python release automation for 30+ microservices across CI/CD and Kubernetes deployments, plus a containerized local environment and mock downstream APIs for end-to-end testing.</li>
-                    </ul>
+                    </ul><p><a href="#graph-rag">Graph-RAG</a> · <a href="#release">Releases</a> · <a href="#migration">Migration</a></p></details>
                 </div>
             </li>
-            <li class="job">
+            <li class="job" id="krungthai">
                 <p class="job-date">Dec 2022 – Nov 2024</p>
                 <div>
                     <h3>Java Software Engineer</h3>
                     <p class="job-org">Krungthai Bank PCL</p>
+                    <details><summary>Contributions</summary>
                     <ul>
                         <li>Designed and implemented high-performance Java Spring Boot REST APIs for an internal financial application.</li>
-                        <li>Built reliable Go batch processing for data import/export and user notifications.</li>
+                        <li>Built reliable <a href="#krungthai">Go batch processing</a> for data import/export and user notifications.</li>
                         <li>Worked with 10+ banking service teams to design and integrate APIs for cross-department data exchange.</li>
-                    </ul>
+                    </ul></details>
                 </div>
             </li>
-            <li class="job">
+            <li class="job" id="sirisoft">
                 <p class="job-date">May 2022 – Nov 2022</p>
                 <div>
                     <h3>Software Developer</h3>
                     <p class="job-org">Sirisoft PCL</p>
+                    <details><summary>Contributions</summary>
                     <ul>
                         <li>Built NoSQL applications with Java, Spring Boot and Kafka for Online Marketplace clients.</li>
                         <li>Designed the infrastructure for an internal Timesheet project, then built and maintained its backend with Spring Boot, Docker, CI/CD, API Gateway and AWS.</li>
-                    </ul>
+                    </ul></details>
                 </div>
             </li>
-            <li class="job">
+            <li class="job" id="kpi">
                 <p class="job-date">Jun 2021 – Apr 2022</p>
                 <div>
                     <h3>Full-stack Developer (Intern)</h3>
                     <p class="job-org">Krungthai Panich Insurance PCL</p>
+                    <details><summary>Contributions</summary>
                     <ul>
                         <li>Designed and built a customer notification system on GCP, designed its APIs from the business logic and wrote the documentation.</li>
                         <li>Cleaned and analyzed business data with Python, and automated web service and load testing with Selenium and JMeter.</li>
-                    </ul>
+                    </ul></details>
                 </div>
             </li>
             <li class="job">
@@ -239,19 +428,24 @@
 <!-- Expertise -->
 <section id="expertise" class="section">
     <div class="container">
-        <p class="label"><span class="dot">●</span> Expertise</p>
+        <p class="label"><span class="dot">05 /</span> Expertise</p>
         <h2>What I work with</h2>
         <div class="expertise">
             <div>
                 <h3>Backend</h3>
                 <ul>
-                    <li>Java, Kotlin, Spring Boot</li>
+                    <li>Java, Kotlin
+                        <details>
+                            <summary>Spring Boot</summary>
+                            <a href="#ttb">Mobile banking</a> · <a href="#migration">Migration</a> · <a href="#slipverify-jvm">SlipVerify</a>
+                        </details>
+                    </li>
                     <li>REST API design</li>
                     <li>Microservices</li>
-                    <li>Go batch processing</li>
+                    <li><a href="#krungthai">Go batch processing</a></li>
                     <li>Kafka</li>
                     <li>Feign, MapStruct, JUnit, Mockito</li>
-                    <li>Performance tuning, caching</li>
+                    <li><a href="#performance">Performance tuning</a>, caching</li>
                 </ul>
             </div>
             <div>
@@ -263,13 +457,13 @@
                     <li>Elasticsearch</li>
                     <li>Liquibase migrations</li>
                     <li>Python for data and automation</li>
-                    <li>Graph-RAG, LLM agent tooling</li>
+                    <li><a href="#ai">Graph-RAG, LLM agent tooling</a></li>
                 </ul>
             </div>
             <div>
                 <h3>Platform</h3>
                 <ul>
-                    <li>Docker, Docker Compose, Kubernetes</li>
+                    <li>Docker, Docker Compose, <a href="#release">Kubernetes</a></li>
                     <li>Azure (AKS, Blob Storage)</li>
                     <li>Jenkins, GitLab, SonarQube</li>
                     <li>AWS (API Gateway, S3, Lambda)</li>
@@ -284,7 +478,7 @@
 <!-- Certifications -->
 <section id="certifications" class="section">
     <div class="container">
-        <p class="label"><span class="dot">●</span> Certifications</p>
+        <p class="label"><span class="dot">06 /</span> Certifications</p>
         <h2>Claude Academy badges</h2>
         <ul class="oss">
             <li>
@@ -302,13 +496,13 @@
 <!-- Contact -->
 <section id="contact" class="section">
     <div class="container">
-        <p class="label"><span class="dot">●</span> Contact</p>
+        <p class="label"><span class="dot">07 /</span> Contact</p>
         <h2>Get in touch</h2>
         <p class="intro">I'm open to senior backend roles and interesting engineering problems. Email is the fastest way to reach me.</p>
         <ul class="contact-links">
-            <li><a href="mailto:sun.jrp@gmail.com">sun.jrp@gmail.com</a></li>
-            <li><a href="https://github.com/sunJirapath">GitHub ↗</a></li>
-            <li><a href="https://www.linkedin.com/in/jirapath-cha">LinkedIn ↗</a></li>
+            <li><a href="mailto:sun.jrp@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg>sun.jrp@gmail.com</a> <button data-copy="sun.jrp@gmail.com">Copy email</button></li>
+            <li><a href="https://github.com/sunJirapath"><svg aria-hidden="true"><use href="#github"/></svg>GitHub ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/jirapath-cha"><svg aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn ↗</a></li>
         </ul>
     </div>
 </section>
@@ -317,28 +511,15 @@
 
 <footer class="footer">
     <div class="container footer-inner">
-        <p>© 2026 Jirapath Charoenpanyapratch · Nonthaburi, Thailand</p>
+        <a href="#top">Back to top ↑</a><p>© 2026 Jirapath Charoenpanyapratch · Nonthaburi, Thailand</p>
         <a href="cv.pdf" download="jirapath-charoenpanyapratch-cv.pdf">Download CV</a>
     </div>
 </footer>
 
-<script>
-    // Fade sections in once, and highlight the nav link for the section in view.
-    const reveal = new IntersectionObserver(es => es.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
-    }), { rootMargin: '0px 0px -10% 0px' });
-    document.querySelectorAll('.section').forEach(s => reveal.observe(s));
-
-    const links = document.querySelectorAll('.nav-links a');
-    const spy = new IntersectionObserver(es => es.forEach(e => {
-        if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.hash === '#' + e.target.id));
-    }), { rootMargin: '-45% 0px -50% 0px' });
-    document.querySelectorAll('section[id]').forEach(s => spy.observe(s));
-
-    const toggle = document.querySelector('.nav-toggle'), nav = document.getElementById('nav-links');
-    const setMenu = open => { nav.classList.toggle('open', open); toggle.setAttribute('aria-expanded', open); };
-    toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-    links.forEach(a => a.addEventListener('click', () => setMenu(false)));
-</script>
+<dialog aria-label="Search portfolio">
+    <form method="dialog"><input type="search" placeholder="Search work, skills, projects…" aria-label="Search" autofocus><button>Close</button></form>
+    <nav aria-label="Search results"></nav>
+</dialog>
+<div role="status"></div>
 </body>
 </html>
